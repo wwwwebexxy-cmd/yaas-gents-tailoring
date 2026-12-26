@@ -124,6 +124,10 @@
 }
 
 @media (max-width: 900px) {
+  .sectionContainer {
+    padding-inline: 1.5rem;
+  }
+
   .reasons {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -136,7 +140,7 @@
 
 @media (max-width: 600px) {
   .sectionContainer {
-    padding: 4rem 0 3rem;
+    padding: 4rem 1.25rem 3rem;
   }
   .reasons {
     grid-template-columns: 1fr;

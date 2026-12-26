@@ -142,6 +142,7 @@
   .heroContent {
     padding-top: 0;
     padding-bottom: 8rem;
+    padding-inline: 24px;
   }
 
   .title {
