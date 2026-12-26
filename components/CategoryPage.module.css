@@ -252,6 +252,25 @@
   }
 }
 
+@media (max-width: 768px) {
+  .heroContent {
+    max-width: 32rem;
+    padding-inline: 24px;
+  }
+
+  .kanduraHeroImage {
+    object-position: 78% top;
+  }
+
+  .perfumesHeroImage {
+    object-position: 82% center;
+  }
+
+  .sandalsHeroImage {
+    object-position: 80% center;
+  }
+}
+
 @media (max-width: 580px) {
   .collection {
     padding-top: 1.5rem;
@@ -277,6 +296,20 @@
   }
   .productName {
     font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .kanduraHeroImage {
+    object-position: 82% top;
+  }
+
+  .perfumesHeroImage {
+    object-position: 85% center;
+  }
+
+  .sandalsHeroImage {
+    object-position: 83% center;
   }
 }
 

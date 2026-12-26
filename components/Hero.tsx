@@ -26,7 +26,7 @@ export default function Hero() {
               fill
               priority={index === 0}
               sizes="100vw"
-              className={styles.slideImage}
+              className={`${styles.slideImage} ${slide.label === "Sandals" ? styles.sandalsSlideImage : ""}`}
             />
           </div>
         ))}

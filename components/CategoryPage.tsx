@@ -13,7 +13,13 @@ export default function CategoryPage({ category }: { category: ProductCategory }
           fill
           priority
           sizes="100vw"
-          className={`${styles.heroImage} ${category.slug === "kandura" ? styles.kanduraHeroImage : ""}`}
+          className={`${styles.heroImage} ${
+            category.slug === "kandura"
+              ? styles.kanduraHeroImage
+              : category.slug === "perfumes"
+                ? styles.perfumesHeroImage
+                : styles.sandalsHeroImage
+          }`}
         />
         <div className={styles.heroShade} />
         <div className={`container ${styles.heroContent}`}>
