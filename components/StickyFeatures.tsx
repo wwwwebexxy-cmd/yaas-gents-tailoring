@@ -1,89 +1,53 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import styles from "./StickyFeatures.module.css";
+import Image from "next/image";
+import { serviceAreas } from "../data/brand";
 import ScrollReveal from "./ScrollReveal";
+import styles from "./StickyFeatures.module.css";
 
-const features = [
-  {
-    id: 1,
-    title: "Al Ain",
-    description: "Serving residential and commercial clients across Al Ain.",
-    image: "/al_ain_interior.png"
-  },
-  {
-    id: 2,
-    title: "Abu Dhabi",
-    description: "Transforming spaces in the heart of Abu Dhabi.",
-    image: "/abu_dhabi_interior.png"
-  },
-  {
-    id: 3,
-    title: "Dubai",
-    description: "Premium interior design services in Dubai.",
-    image: "/dubai_interior.png"
-  },
-  {
-    id: 4,
-    title: "Sharjah",
-    description: "Expert fit-out solutions for Sharjah residents.",
-    image: "/sharjah_interior.png"
-  },
-  {
-    id: 5,
-    title: "Ajman & Um al Quwain",
-    description: "Custom joinery and upholstery across the Northern Emirates.",
-    image: "/ajman_interior.png"
-  },
-  {
-    id: 6,
-    title: "Ras al Khaimah",
-    description: "Delivering bespoke design to Ras al Khaimah.",
-    image: "/rak_interior.png"
-  }
+const reasons = [
+  "Precise fitting",
+  "Refined finishing",
+  "Lasting comfort",
+  "Emirati, Abbadi, Kuwaiti, Saudi and Qatari kandura styles",
+  "Attention to every detail",
+  "Perfumes and sandals to complete the look",
 ];
 
 export default function StickyFeatures() {
   return (
     <section id="features" className={styles.sectionContainer}>
       <div className="container">
-
-        {/* Top Split Layout */}
-        <div className={styles.splitLayout}>
-          <div className={styles.textContent}>
-            <ScrollReveal direction="up" delay={0.1}>
-              <h2 className="section-title text-gradient" style={{ textAlign: 'left', margin: 0 }}>Our Service Area</h2>
-            </ScrollReveal>
-            <ScrollReveal direction="up" delay={0.3}>
-              <p className={styles.description}>
-                WHERE ARE WE SERVE! We provide interior design and fit-out services across the UAE. Explore the regions we actively serve.
-              </p>
-            </ScrollReveal>
-          </div>
-          <div className={styles.imageContent}>
-            <ScrollReveal direction="left" delay={0.2}>
-              <img src="/our-area.jpg" alt="Our Service Area" className={styles.mainImage} />
-            </ScrollReveal>
-          </div>
-        </div>
-
-        {/* Movement Carts (Horizontal Slider) */}
-        <ScrollReveal direction="up" delay={0.4}>
-          <div className={styles.sliderContainer}>
-          <div className={styles.sliderTrack}>
-            {features.concat(features).map((feature, index) => (
-              <div key={`${feature.id}-${index}`} className={styles.slideCard}>
-                <img src={feature.image} alt={feature.title} className={styles.slideImage} />
-                <div className={styles.slideContent}>
-                  <h3 className={styles.slideTitle}>{feature.title}</h3>
-                  <p className={styles.slideDesc}>{feature.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <ScrollReveal direction="up" delay={0.1}>
+          <p className={styles.eyebrow}>The YAAS difference</p>
+          <h2 className="section-title text-gradient">Why Choose Us</h2>
         </ScrollReveal>
 
+        <div className={styles.reasons}>
+          {reasons.map((reason, index) => (
+            <ScrollReveal key={reason} direction="up" delay={index * 0.06}>
+              <div className={styles.reasonCard}>
+                <span className={styles.check} aria-hidden="true">✓</span>
+                <span>{reason}</span>
+              </div>
+            </ScrollReveal>
+          ))}
+        </div>
+
+        <ScrollReveal direction="up" delay={0.25}>
+          <div className={styles.areaHeading}>
+            <h3>Visit us in Dubai</h3>
+            <p>Shop No. 05, Al Mansoori Building, Nad Al Hamar, Dubai</p>
+          </div>
+          <div className={styles.sliderContainer} role="region" aria-label="Places in the UAE">
+            <div className={styles.sliderTrack}>
+              {[...serviceAreas, ...serviceAreas].map((area, index) => (
+                <article key={`${area.name}-${index}`} className={styles.slideCard} aria-hidden={index >= serviceAreas.length}>
+                  <Image src={area.image} alt={index >= serviceAreas.length ? "" : area.alt} width={1440} height={960} className={styles.slideImage} sizes="(max-width: 600px) 78vw, (max-width: 900px) 320px, 360px" />
+                  <h4 className={styles.slideTitle}>{area.name}</h4>
+                </article>
+              ))}
+            </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

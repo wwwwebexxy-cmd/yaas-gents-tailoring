@@ -1,38 +1,57 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { homeSlides } from "../data/brand";
 import styles from "./Hero.module.css";
-import ScrollReveal from "./ScrollReveal";
 
 export default function Hero() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveIndex((index) => (index + 1) % homeSlides.length);
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
-    <section id="home" className={styles.heroSection}>
-      <div className={styles.diagonalWrapper}>
-        <div className={styles.topLeftImage}>
-          <div className={styles.overlayContent}>
-             <ScrollReveal direction="up" delay={0.2}>
-               <h1 className={styles.title}>
-                <span style={{ color: 'white' }}>Shaping Spaces</span><br />
-                <span style={{ color: 'var(--primary)' }}>Shading Lives</span>
-              </h1>
-             </ScrollReveal>
+    <section id="home" className={styles.heroSection} aria-label="YAAS Gents Tailoring">
+      <div className={styles.slides} aria-live="off">
+        {homeSlides.map((slide, index) => (
+          <div key={slide.label} className={`${styles.slide} ${index === activeIndex ? styles.activeSlide : ""}`}>
+            <Image
+              src={slide.image}
+              alt={slide.alt}
+              fill
+              priority={index === 0}
+              sizes="100vw"
+              className={styles.slideImage}
+            />
           </div>
-        </div>
-        <div className={styles.bottomRightImage}>
-           <div className={styles.overlayContentRight}>
-              <ScrollReveal direction="up" delay={0.4}>
-                <p className={styles.subtitle}>
-                  Shapes & Shades is a full-service interior design and fit-out studio in Al Ain, UAE — We Dealing with Office Furniture, custom furniture, joinery, Fit-out, upholstery, curtains and blinds, plus shade structures and car parking shades for residential and commercial spaces.
-                </p>
-              </ScrollReveal>
-              <ScrollReveal direction="up" delay={0.6}>
-                <div className={styles.ctaGroup}>
-                  <a href="#contact" className={styles.primaryBtn}>Get Started</a>
-                  <a href="#features" className={styles.secondaryBtn}>Portfolio</a>
-                </div>
-              </ScrollReveal>
-           </div>
+        ))}
+        <div className={styles.shade} />
+      </div>
+
+      <div className={`container ${styles.heroContent}`}>
+        <p className={styles.eyebrow}>Traditional tailoring · Dubai, UAE</p>
+        <h1 className={styles.title}>YAAS GENTS TAILORING</h1>
+        <p className={styles.subtitle}>Kanduras, perfumes and sandals, finished with care.</p>
+        <a href="#products" className={styles.primaryBtn}>Explore Products</a>
+        <div className={styles.slideControls} aria-label="Choose hero image">
+          {homeSlides.map((slide, index) => (
+            <button
+              key={slide.label}
+              type="button"
+              onClick={() => setActiveIndex(index)}
+              aria-label={`Show ${slide.label} slide`}
+              aria-pressed={index === activeIndex}
+              className={`${styles.slideDot} ${index === activeIndex ? styles.activeDot : ""}`}
+            />
+          ))}
         </div>
       </div>
-      
-      <div className={styles.wavyDivider}>
+      <div className={styles.wavyDivider} aria-hidden="true">
         <svg viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M0,50 C320,150 420,-50 740,50 C1060,150 1160,-50 1440,50 L1440,100 L0,100 Z" fill="var(--background)" />
         </svg>

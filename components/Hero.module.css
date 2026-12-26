@@ -1,208 +1,157 @@
 .heroSection {
   position: relative;
-  min-height: 100vh;
+  display: flex;
+  min-height: 100svh;
   width: 100%;
   overflow: hidden;
-  background: var(--background);
+  padding: 0;
+  background: #201b16;
+  color: #fff;
+  justify-content: flex-end;
 }
 
-.diagonalWrapper {
+.slides {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 94px 0 0;
 }
 
-.topLeftImage {
+.slide,
+.shade {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/hero-left-side-image.png');
-  background-size: cover;
-  background-position: center;
-  clip-path: polygon(0 0, 100% 0, 0 100%);
+  inset: 0;
 }
 
-.bottomRightImage {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/hero-right-side-image.png');
-  background-size: cover;
-  background-position: center;
-  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+.slide {
+  opacity: 0;
+  transition: opacity 1s ease;
 }
 
-.overlayContent {
-  position: absolute;
-  top: 25%;
-  left: 10%;
-  max-width: 50%;
-  color: white;
+.activeSlide {
+  opacity: 1;
 }
 
-.overlayContentRight {
-  position: absolute;
-  bottom: 15%;
-  right: 10%;
-  max-width: 45%;
-  text-align: right;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  color: white;
+.slideImage {
+  object-fit: cover;
+  object-position: 66% top;
+}
+
+.shade {
+  background: linear-gradient(90deg, rgba(20, 16, 12, 0.72), rgba(20, 16, 12, 0.24) 68%, rgba(20, 16, 12, 0.2)), linear-gradient(0deg, rgba(20, 16, 12, 0.25), transparent 45%);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  padding-top: 0;
+  padding-bottom: 9rem;
+}
+
+.eyebrow {
+  color: var(--gold-light);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  margin: 0 0 1rem;
+  text-transform: uppercase;
 }
 
 .title {
-  font-size: 5rem;
+  font-size: clamp(2.7rem, 7vw, 6rem);
   font-weight: 800;
-  line-height: 1.1;
-  text-shadow: 0 4px 20px rgba(0,0,0,0.7);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  max-width: 850px;
+  margin: 0 0 1.5rem;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.32);
 }
 
 .subtitle {
-  font-size: 1.25rem;
-  margin-bottom: 2rem;
+  max-width: 560px;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
   line-height: 1.6;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.7);
-}
-
-.ctaGroup {
-  display: flex;
-  gap: 1rem;
+  margin: 0 0 2rem;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .primaryBtn {
-  background: var(--primary);
-  color: #fff;
-  padding: 1rem 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0.85rem 1.7rem;
   border-radius: 999px;
-  font-weight: 600;
-  font-size: 1.125rem;
-  transition: all 0.3s ease;
-  box-shadow: 0 0 20px var(--primary-glow);
+  background: var(--primary);
+  color: #21180d;
+  font-weight: 700;
+  box-shadow: 0 0 24px var(--primary-glow);
+  transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
 .primaryBtn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 25px var(--primary-glow);
-  background: #bb9c71;
+  background: var(--secondary);
 }
 
-.secondaryBtn {
-  background: rgba(0, 0, 0, 0.5);
-  color: #fff;
-  padding: 1rem 2rem;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 1.125rem;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.2);
+.slideControls {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 2.25rem;
 }
 
-.secondaryBtn:hover {
-  background: rgba(0, 0, 0, 0.7);
+.slideDot {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: transparent;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.activeDot {
+  background: var(--secondary);
+  border-color: var(--secondary);
+  transform: scale(1.2);
 }
 
 .wavyDivider {
   position: absolute;
-  bottom: -1px; /* prevent 1px gap */
+  bottom: -1px;
   left: 0;
   width: 100%;
   overflow: hidden;
   line-height: 0;
-  z-index: 20;
+  z-index: 2;
 }
 
 .wavyDivider svg {
   display: block;
   width: calc(100% + 1.3px);
-  height: 120px;
+  height: 95px;
 }
 
-@media (max-width: 1550px) and (min-width: 1025px) {
-  .title {
-    font-size: 4rem;
+@media (max-width: 768px) {
+  .heroSection {
+    min-height: 100svh;
   }
-  .overlayContent {
-    max-width: 60%;
-  }
-  .overlayContentRight {
-    max-width: 45%;
-    bottom: 15%;
-    right: 5%;
-  }
-  .subtitle {
-    font-size: 1.1rem;
-    margin-bottom: 1.5rem;
-  }
-}
 
-@media (max-width: 1024px) {
-  .topLeftImage {
-    clip-path: none;
-    height: 50%;
+  .slides {
+    top: 86px;
   }
-  .bottomRightImage {
-    clip-path: none;
-    top: 50%;
-    height: 50%;
-  }
-  .title {
-    font-size: 3.5rem;
-    text-align: center;
-  }
-  .overlayContent {
-    max-width: 90%;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    width: 100%;
-    z-index: 30;
-  }
-  .overlayContentRight {
-    max-width: 90%;
-    top: 45%;
-    bottom: auto;
-    left: 50%;
-    right: auto;
-    transform: translate(-50%, -50%);
-    align-items: center;
-    text-align: center;
-    width: 100%;
-    z-index: 30;
-  }
-}
 
-@media (max-width: 480px) {
+  .heroContent {
+    padding-top: 0;
+    padding-bottom: 8rem;
+  }
+
   .title {
-    font-size: 2.2rem;
+    max-width: 600px;
   }
-  .subtitle {
-    font-size: 0.9rem;
-    margin-bottom: 1rem;
-    line-height: 1.4;
+
+  .slideImage {
+    object-position: 76% top;
   }
-  .ctaGroup {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: 100%;
-    gap: 0.75rem;
-  }
-  .primaryBtn, .secondaryBtn {
-    padding: 0.75rem 1.5rem;
-    font-size: 0.9rem;
-    text-align: center;
-    white-space: nowrap;
-  }
+
   .wavyDivider svg {
     height: 60px;
   }

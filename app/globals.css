@@ -1,11 +1,13 @@
 :root {
   --background: #F4EFE6;
   --foreground: #2A2522;
-  --primary: #A2825A;
-  --primary-glow: rgba(162, 130, 90, 0.3);
-  --secondary: #C4A983;
+  --primary: #B68433;
+  --primary-dark: #664514;
+  --primary-glow: rgba(182, 132, 51, 0.3);
+  --secondary: #E4C17A;
+  --gold-light: #F2D79B;
   --card-bg: #FFFFFF;
-  --card-border: rgba(162, 130, 90, 0.2);
+  --card-border: rgba(182, 132, 51, 0.2);
   --text-muted: #6B625B;
 }
 
@@ -94,5 +96,9 @@ section {
   .section-subtitle {
     font-size: 1rem;
     margin-bottom: 2rem;
+  }
+
+  body {
+    padding-bottom: 5.25rem;
   }
 }

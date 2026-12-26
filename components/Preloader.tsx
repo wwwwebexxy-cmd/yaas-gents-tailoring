@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
+import { brand } from "../data/brand";
 import "./Preloader.css";
 
 const Preloader = () => {
@@ -13,8 +14,8 @@ const Preloader = () => {
     const hasSeenPreloader = sessionStorage.getItem("hasSeenPreloader");
     
     if (hasSeenPreloader) {
-      setShowPreloader(false);
-      return;
+      const hideTimer = window.setTimeout(() => setShowPreloader(false), 0);
+      return () => window.clearTimeout(hideTimer);
     }
 
     // Prevent scrolling while preloader is active
@@ -50,10 +51,10 @@ const Preloader = () => {
       {/* Logo Container */}
       <div className={`preloader-content ${isAnimating ? "fade-out" : ""}`}>
         <Image
-          src="/shapes-shades-logo.webp"
-          alt="Shapes & Shades Interior Studio"
-          width={1178}
-          height={683}
+          src={brand.logo}
+          alt={`${brand.name} logo`}
+          width={200}
+          height={200}
           className="preloader-logo"
           sizes="(max-width: 768px) 240px, 340px"
           priority

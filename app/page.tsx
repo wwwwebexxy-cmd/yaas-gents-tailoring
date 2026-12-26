@@ -2,7 +2,6 @@ import Hero from "../components/Hero";
 import About from "../components/About";
 import ServiceCarousel from "../components/ServiceCarousel";
 import StickyFeatures from "../components/StickyFeatures";
-import OurClients from "../components/OurClients";
 import Contact from "../components/Contact";
 import ScrollMarquee from "../components/ScrollMarquee";
 
@@ -16,10 +15,7 @@ export default function Home() {
       <ScrollMarquee />
       
       <ServiceCarousel />
-      
       <StickyFeatures />
-      
-      <OurClients />
       <Contact />
     </main>
   );

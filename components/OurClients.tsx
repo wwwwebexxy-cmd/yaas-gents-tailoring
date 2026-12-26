@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import ScrollReveal from "./ScrollReveal";
 import styles from "./OurClients.module.css";
 
@@ -24,7 +25,7 @@ export default function OurClients() {
           {clientLogos.map((logo, index) => (
             <ScrollReveal key={index} direction="up" delay={0.1 + (index * 0.1)}>
               <div className={styles.logoWrapper}>
-                <img src={logo} alt={`Client ${index + 1}`} className={styles.logoImage} />
+                <Image src={logo} alt={`Client ${index + 1}`} width={360} height={180} className={styles.logoImage} />
               </div>
             </ScrollReveal>
           ))}

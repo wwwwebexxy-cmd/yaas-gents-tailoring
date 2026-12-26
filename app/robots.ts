@@ -1,25 +1,9 @@
 import { MetadataRoute } from "next";
+import { brand } from "../data/brand";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-      },
-      // Explicitly allowing Answer Engines and AI Bots for AEO
-      {
-        userAgent: [
-          "GPTBot", 
-          "ChatGPT-User", 
-          "Google-Extended", 
-          "Anthropic-ai", 
-          "PerplexityBot",
-          "ClaudeBot"
-        ],
-        allow: "/",
-      }
-    ],
-    sitemap: "https://shapesandshades.ae/sitemap.xml",
+    rules: { userAgent: "*", allow: "/" },
+    ...(brand.websiteUrl ? { sitemap: new URL("/sitemap.xml", brand.websiteUrl).toString() } : {}),
   };
 }

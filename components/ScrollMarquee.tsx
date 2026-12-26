@@ -1,56 +1,36 @@
 "use client";
 
-import React, { useRef } from "react";
+import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger, useGSAP);
-}
+if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const ScrollMarquee = () => {
+export default function ScrollMarquee() {
   const containerRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      if (!textRef.current || !containerRef.current) return;
-
-      // Animate the text leftwards on scroll
-      gsap.to(textRef.current, {
-        xPercent: -50,
-        ease: "none",
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top bottom", // when the top of the container hits the bottom of the viewport
-          end: "bottom top", // when the bottom of the container hits the top of the viewport
-          scrub: 1, // smooth scrubbing with 1 second delay
-        },
-      });
-    },
-    { scope: containerRef }
-  );
+  useGSAP(() => {
+    if (!textRef.current || !containerRef.current) return;
+    gsap.to(textRef.current, {
+      xPercent: -50,
+      ease: "none",
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: 1,
+      },
+    });
+  }, { scope: containerRef });
 
   return (
-    <div
-      ref={containerRef}
-      className="relative w-full overflow-hidden py-12 md:py-24 2xl:py-32 flex items-center border-y"
-      style={{ borderColor: 'var(--card-border)' }}
-    >
-      <div
-        ref={textRef}
-        className="flex whitespace-nowrap font-black text-[15vw] uppercase leading-none tracking-tighter text-transparent"
-        style={{
-          width: "fit-content",
-          WebkitTextStroke: "2px var(--primary)",
-        }}
-      >
-        <span className="pr-8 md:pr-16 lg:pr-24 2xl:pr-32">SHAPING SPACES • SHADING LIVES • INTERIOR DESIGN • CUSTOM FURNITURE • JOINERY • </span>
-        <span className="pr-8 md:pr-16 lg:pr-24 2xl:pr-32">SHAPING SPACES • SHADING LIVES • INTERIOR DESIGN • CUSTOM FURNITURE • JOINERY • </span>
+    <div ref={containerRef} className="relative flex w-full items-center overflow-hidden border-y py-12 md:py-24 2xl:py-32" style={{ borderColor: "var(--card-border)" }}>
+      <div ref={textRef} className="flex w-max whitespace-nowrap text-[15vw] font-black uppercase leading-none tracking-tighter text-transparent" style={{ WebkitTextStroke: "2px var(--primary)" }}>
+        <span className="pr-8 md:pr-16 lg:pr-24 2xl:pr-32">YAAS GENTS TAILORING · PRECISE FIT · REFINED FINISH · LASTING COMFORT · </span>
+        <span className="pr-8 md:pr-16 lg:pr-24 2xl:pr-32">YAAS GENTS TAILORING · PRECISE FIT · REFINED FINISH · LASTING COMFORT · </span>
       </div>
     </div>
   );
-};
-
-export default ScrollMarquee;
+}

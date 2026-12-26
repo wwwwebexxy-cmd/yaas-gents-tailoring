@@ -16,6 +16,7 @@
 .brand {
   flex: 2;
   min-width: 280px;
+  max-width: 420px;
 }
 
 .logo {
@@ -25,9 +26,8 @@
 
 .logoImage {
   display: block;
-  width: 260px;
-  max-width: 100%;
-  height: auto;
+  width: 100px;
+  height: 100px;
   object-fit: contain;
 }
 
@@ -35,6 +35,13 @@
   color: var(--text-muted);
   line-height: 1.6;
   max-width: 350px;
+}
+
+.address {
+  max-width: 350px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .linksGroup {
@@ -82,7 +89,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.05);
+  background: rgba(182, 132, 51, 0.12);
   color: var(--foreground);
   font-size: 1.25rem;
   transition: all 0.3s ease;
@@ -92,8 +99,7 @@
   background: var(--primary);
   color: #fff;
   transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
-  /* matching potential primary color vibe */
+  box-shadow: 0 5px 15px rgba(182, 132, 51, 0.3);
 }
 
 @media (max-width: 768px) {
@@ -112,6 +118,7 @@
 
   .brand {
     min-width: 100%;
+    max-width: none;
   }
 
   .logo {
@@ -120,12 +127,18 @@
   }
 
   .logoImage {
-    width: 220px;
+    width: 84px;
+    height: 84px;
   }
 
   .description {
     font-size: 0.875rem;
     margin: 0 auto;
+  }
+
+  .address {
+    margin-inline: auto;
+    font-size: 0.8rem;
   }
 
   .columnTitle {
