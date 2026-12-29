@@ -1,4 +1,5 @@
 import { brand } from "../data/brand";
+import AboutVideo from "./AboutVideo";
 import ScrollReveal from "./ScrollReveal";
 import styles from "./About.module.css";
 
@@ -10,18 +11,7 @@ export default function About() {
       <div className={`container ${styles.container}`}>
         <div className={styles.videoColumn}>
           <ScrollReveal direction="right" className={styles.videoPlaceholder}>
-            <video
-              className={styles.videoElement}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              aria-label="YAAS Gents Tailoring"
-            >
-              <source src="/yaas/about-video.mp4" type="video/mp4" />
-              Your browser does not support embedded video.
-            </video>
+            <AboutVideo />
           </ScrollReveal>
         </div>
         <div className={styles.textContent}>

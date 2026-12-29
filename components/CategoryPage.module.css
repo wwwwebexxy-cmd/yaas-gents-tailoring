@@ -479,6 +479,36 @@
   }
 }
 
+@media (pointer: coarse) {
+  .imageControls {
+    gap: 0.1rem;
+    padding: 0.25rem;
+  }
+
+  .imageControl {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .imageControl::before {
+    width: 14px;
+    height: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+    content: "";
+  }
+
+  .activeImageControl::before {
+    border-color: var(--gold-light);
+    background: var(--gold-light);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .productCard,
   .productImage,

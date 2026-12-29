@@ -21,17 +21,17 @@ const Preloader = () => {
     // Prevent scrolling while preloader is active
     document.body.style.overflow = "hidden";
     
-    // Start the exit animation after the loading line completes (2.9s)
+    // Keep the brand reveal brief so it does not delay access to the page.
     const startAnimationTimer = setTimeout(() => {
       setIsAnimating(true);
-    }, 2900); 
+    }, 400);
 
     // Remove preloader from DOM after animation completes
     const removePreloaderTimer = setTimeout(() => {
       setShowPreloader(false);
       document.body.style.overflow = "";
       sessionStorage.setItem("hasSeenPreloader", "true");
-    }, 4400); // 2900ms delay + 1500ms animation
+    }, 1900); // 400ms display + 1500ms curtain animation
 
     return () => {
       clearTimeout(startAnimationTimer);

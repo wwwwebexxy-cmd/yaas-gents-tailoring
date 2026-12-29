@@ -48,14 +48,14 @@ const kanduraProducts: Product[] = [
 
 const perfumeProducts: Product[] = [
   { id: "aami", name: "Aami", arabicName: "عامي", image: "/yaas/Perfums/Aami front.PNG", images: ["/yaas/Perfums/Aami front.PNG", "/yaas/Perfums/Aami.PNG"], category: "perfumes", alt: "YAAS Aami perfume bottle and gift bag" },
-  { id: "majd-al-arab", name: "Majd Al Arab", arabicName: "مجد العرب", image: "/yaas/Perfums/Majd Al Arab.PNG", images: ["/yaas/Perfums/Majd Al Arab.PNG"], category: "perfumes", alt: "YAAS Majd Al Arab perfume bottle" },
+  { id: "majd-al-arab", name: "Majd Al Arab", arabicName: "مجد العرب", image: "/yaas/Perfums/Majd Al Arab.PNG", images: ["/yaas/Perfums/Majd Al Arab.PNG", "/yaas/majd al arab1.PNG"], category: "perfumes", alt: "YAAS Majd Al Arab perfume bottle" },
   { id: "majd-al-oud", name: "Majd Al Oud", arabicName: "مجد العود", image: "/yaas/Perfums/Majd Al Oud.PNG", images: ["/yaas/Perfums/Majd Al Oud.PNG"], category: "perfumes", alt: "YAAS Majd Al Oud perfume bottle" },
-  { id: "oud-awash", name: "Oud Awash", arabicName: "عود عواش", image: "/yaas/Perfums/Oud Awash.PNG", images: ["/yaas/Perfums/Oud Awash.PNG"], category: "perfumes", alt: "YAAS Oud Awash perfume bottle" },
-  { id: "oud-hamar", name: "Oud Hamar", arabicName: "عود حمر", image: "/yaas/Perfums/Oud Hamar.PNG", images: ["/yaas/Perfums/Oud Hamar.PNG"], category: "perfumes", alt: "YAAS Oud Hamar perfume bottle" },
+  { id: "oud-awash", name: "Oud Awash", arabicName: "عود عواش", image: "/yaas/Perfums/Oud Awash.PNG", images: ["/yaas/Perfums/Oud Awash.PNG", "/yaas/Oud awash1.PNG"], category: "perfumes", alt: "YAAS Oud Awash perfume bottle" },
+  { id: "oud-hamar", name: "Oud Hamar", arabicName: "عود حمر", image: "/yaas/Perfums/Oud Hamar.PNG", images: ["/yaas/Perfums/Oud Hamar.PNG", "/yaas/Oud hamar1.PNG"], category: "perfumes", alt: "YAAS Oud Hamar perfume bottle" },
 ];
 
 const sandalProducts: Product[] = [
-  { id: "sandal", name: "Men's Leather Sandal", arabicName: "صندل رجالي جلدي", image: "/yaas/sandal.PNG", images: ["/yaas/sandal.PNG", "/yaas/sandals.PNG"], category: "sandals", alt: "Grey leather sandal with a gold buckle, shown from above" },
+  { id: "sandal", name: "Men's Leather Sandal", arabicName: "صندل رجالي جلدي", image: "/yaas/sandal.PNG", images: ["/yaas/sandal.PNG", "/yaas/sandals.PNG", "/yaas/sandal2.PNG"], category: "sandals", alt: "Grey leather men's sandal with a gold buckle" },
 ];
 
 export const categories: Record<CategorySlug, ProductCategory> = {
