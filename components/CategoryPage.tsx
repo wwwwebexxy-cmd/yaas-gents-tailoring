@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { brand, whatsappEnquiry, type ProductCategory } from "../data/brand";
+import ProductCard from "./ProductCard";
 import styles from "./CategoryPage.module.css";
 
 export default function CategoryPage({ category }: { category: ProductCategory }) {
@@ -40,26 +41,9 @@ export default function CategoryPage({ category }: { category: ProductCategory }
             <h2 className="section-title">Explore {category.name}</h2>
             <p className={styles.collectionNote}>Browse the collection and enquire directly on WhatsApp.</p>
           </div>
-          <div className={styles.grid}>
+          <div className={`${styles.grid} ${category.products.length === 1 ? styles.gridSingle : category.products.length === 5 ? styles.gridFive : ""}`}>
             {category.products.map((product, index) => (
-              <a
-                key={product.name}
-                href={whatsappEnquiry(product.name)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.productCard}
-                aria-label={`WhatsApp enquiry about ${product.name}`}
-              >
-                <Image src={product.image} alt={product.alt} fill sizes="(max-width: 580px) 100vw, (max-width: 900px) 50vw, 33vw" className={styles.productImage} />
-                <span className={styles.productNumber}>{String(index + 1).padStart(2, "0")}</span>
-                <div className={styles.cardContent}>
-                  <h3 className={styles.productName}>{product.name}</h3>
-                  <p className={styles.productArabic} lang="ar" dir="rtl">{product.arabic}</p>
-                  <span className={styles.productCta}>
-                    WhatsApp Enquiry <span aria-hidden="true">&#8594;</span>
-                  </span>
-                </div>
-              </a>
+              <ProductCard key={product.id} product={product} index={index} />
             ))}
           </div>
         </div>

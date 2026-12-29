@@ -10,9 +10,18 @@ export default function About() {
       <div className={`container ${styles.container}`}>
         <div className={styles.videoColumn}>
           <ScrollReveal direction="right" className={styles.videoPlaceholder}>
-            <div className={styles.playMark} aria-hidden="true">▶</div>
-            <span className={styles.videoLabel}>YAAS tailoring video</span>
-            <span className={styles.videoNote}>Portrait video placeholder</span>
+            <video
+              className={styles.videoElement}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label="YAAS Gents Tailoring"
+            >
+              <source src="/yaas/about-video.mp4" type="video/mp4" />
+              Your browser does not support embedded video.
+            </video>
           </ScrollReveal>
         </div>
         <div className={styles.textContent}>

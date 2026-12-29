@@ -19,9 +19,12 @@ export const brand = {
 export type CategorySlug = "kandura" | "perfumes" | "sandals";
 
 export type Product = {
+  id: string;
   name: string;
-  arabic: string;
+  arabicName: string;
   image: string;
+  images: string[];
+  category: CategorySlug;
   alt: string;
 };
 
@@ -36,12 +39,23 @@ export type ProductCategory = {
 };
 
 const kanduraProducts: Product[] = [
-  { name: "Emirati", arabic: "إماراتي", image: "/yaas/kandura-emirati.webp", alt: "Emirati kandura in a warm Dubai tailoring atelier" },
-  { name: "Abbadi", arabic: "عبادي", image: "/yaas/kandura-abbadi.webp", alt: "Abbadi kandura with refined tailoring" },
-  { name: "Kuwaiti", arabic: "كويتي", image: "/yaas/kandura-kuwaiti.webp", alt: "Kuwaiti kandura in a premium tailor studio" },
-  { name: "Saudi", arabic: "سعودي", image: "/yaas/kandura-saudi.webp", alt: "Saudi thobe with precise finishing" },
-  { name: "Qatari", arabic: "قطري", image: "/yaas/kandura-qatari.webp", alt: "Qatari kandura in a neutral atelier" },
-  { name: "Custom Kandura", arabic: "كندورة حسب الطلب", image: "/yaas/kandura-custom.webp", alt: "Custom kandura displayed in a tailoring workroom" },
+  { id: "abbadi", name: "Abbadi", arabicName: "عبادي", image: "/yaas/Abbadi.PNG", images: ["/yaas/Abbadi.PNG"], category: "kandura", alt: "White Abbadi kandura on a warm beige background" },
+  { id: "arabi-kandura", name: "Arabi Kandura", arabicName: "كندورة عربية", image: "/yaas/Arabi Kandura.PNG", images: ["/yaas/Arabi Kandura.PNG"], category: "kandura", alt: "White Arabi kandura with a tassel on a warm beige background" },
+  { id: "qatari", name: "Qatari", arabicName: "قطري", image: "/yaas/Qatari.PNG", images: ["/yaas/Qatari.PNG"], category: "kandura", alt: "Qatari kandura on a warm beige background" },
+  { id: "kuwaiti", name: "Kuwaiti", arabicName: "كويتي", image: "/yaas/Quwaiti.PNG", images: ["/yaas/Quwaiti.PNG"], category: "kandura", alt: "Kuwaiti kandura on a warm beige background" },
+  { id: "saudi", name: "Saudi", arabicName: "سعودي", image: "/yaas/Saudi.PNG", images: ["/yaas/Saudi.PNG"], category: "kandura", alt: "Blue Saudi kandura on a warm beige background" },
+];
+
+const perfumeProducts: Product[] = [
+  { id: "aami", name: "Aami", arabicName: "عامي", image: "/yaas/Perfums/Aami front.PNG", images: ["/yaas/Perfums/Aami front.PNG", "/yaas/Perfums/Aami.PNG"], category: "perfumes", alt: "YAAS Aami perfume bottle and gift bag" },
+  { id: "majd-al-arab", name: "Majd Al Arab", arabicName: "مجد العرب", image: "/yaas/Perfums/Majd Al Arab.PNG", images: ["/yaas/Perfums/Majd Al Arab.PNG"], category: "perfumes", alt: "YAAS Majd Al Arab perfume bottle" },
+  { id: "majd-al-oud", name: "Majd Al Oud", arabicName: "مجد العود", image: "/yaas/Perfums/Majd Al Oud.PNG", images: ["/yaas/Perfums/Majd Al Oud.PNG"], category: "perfumes", alt: "YAAS Majd Al Oud perfume bottle" },
+  { id: "oud-awash", name: "Oud Awash", arabicName: "عود عواش", image: "/yaas/Perfums/Oud Awash.PNG", images: ["/yaas/Perfums/Oud Awash.PNG"], category: "perfumes", alt: "YAAS Oud Awash perfume bottle" },
+  { id: "oud-hamar", name: "Oud Hamar", arabicName: "عود حمر", image: "/yaas/Perfums/Oud Hamar.PNG", images: ["/yaas/Perfums/Oud Hamar.PNG"], category: "perfumes", alt: "YAAS Oud Hamar perfume bottle" },
+];
+
+const sandalProducts: Product[] = [
+  { id: "sandal", name: "Men's Leather Sandal", arabicName: "صندل رجالي جلدي", image: "/yaas/sandal.PNG", images: ["/yaas/sandal.PNG", "/yaas/sandals.PNG"], category: "sandals", alt: "Grey leather sandal with a gold buckle, shown from above" },
 ];
 
 export const categories: Record<CategorySlug, ProductCategory> = {
@@ -61,12 +75,7 @@ export const categories: Record<CategorySlug, ProductCategory> = {
     caption: "Distinctive scents, chosen for every occasion.",
     heroImage: "/yaas/hero-perfumes.webp",
     heroAlt: "Unbranded amber perfume bottles in a warm boutique",
-    products: Array.from({ length: 6 }, (_, index) => ({
-      name: `Perfume ${index + 1}`,
-      arabic: `عطر ${["١", "٢", "٣", "٤", "٥", "٦"][index]}`,
-      image: `/yaas/perfume-${index + 1}.webp`,
-      alt: `Unbranded perfume bottle ${index + 1} in warm natural light`,
-    })),
+    products: perfumeProducts,
   },
   sandals: {
     slug: "sandals",
@@ -75,12 +84,7 @@ export const categories: Record<CategorySlug, ProductCategory> = {
     caption: "Crafted leather comfort for everyday wear.",
     heroImage: "/yaas/hero-sandals.webp",
     heroAlt: "Handcrafted brown leather men's sandals",
-    products: Array.from({ length: 6 }, (_, index) => ({
-      name: `Sandals ${index + 1}`,
-      arabic: `صندل ${["١", "٢", "٣", "٤", "٥", "٦"][index]}`,
-      image: `/yaas/sandals-${index + 1}.webp`,
-      alt: `Traditional men's leather sandals ${index + 1}`,
-    })),
+    products: sandalProducts,
   },
 };
 
